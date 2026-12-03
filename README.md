@@ -27,7 +27,7 @@ bun run build:binaries     # all targets under dist/
 
 ## Quick start
 
-Default node is the experimental enroll-beacon Pub. Override with `--nprofile` or `CLINK_NPROFILE`.
+Default node is the production Lightning.Pub node. Override with `--nprofile` or `CLINK_NPROFILE`.
 
 ```sh
 clinkctl key

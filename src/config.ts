@@ -3,9 +3,9 @@ import { homedir } from "node:os"
 import { join } from "node:path"
 import { generateSecretKey, getPublicKey, nip19 } from "@shocknet/clink-sdk"
 
-/** Experimental enroll-beacon Pub. Override with --nprofile or CLINK_NPROFILE. */
+/** Default production Lightning.Pub node. Override with --nprofile or CLINK_NPROFILE. */
 export const DEFAULT_NPROFILE =
-    "nprofile1qy08wumn8ghj7ar9wd6z6un9d3shjtnvd9nksarwd9hxwtnsw43qqg8rqmz9ac98cae9grcaez9spaua95u3p075q3lfzpvynxx7nj0zhc7z748z"
+    "nprofile1qyd8wumn8ghj7um5wfn8y7fwwd5x7cmt9ehx2arhdaexkqpqtdthkra4gxe6t4ts9v5cmcqyr38nythcaf2tx3jtru3therj2euq0q85v2"
 
 export type LastEnroll = {
     noffer: string
