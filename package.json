@@ -21,10 +21,13 @@
     "url": "https://github.com/shocknet/clinkctl"
   },
   "dependencies": {
-    "@shocknet/clink-sdk": "^1.7.3"
+    "@shocknet/clink-sdk": "^1.8.0"
   },
   "devDependencies": {
     "@types/node": "^26.2.0",
     "typescript": "^7.0.2"
+  },
+  "overrides": {
+    "@scure/base": "^2.4.0"
   }
 }
