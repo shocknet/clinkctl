@@ -21,7 +21,7 @@
     "url": "https://github.com/shocknet/clinkctl"
   },
   "dependencies": {
-    "@shocknet/clink-sdk": "^1.8.1"
+    "@shocknet/clink-sdk": "^1.8.2"
   },
   "devDependencies": {
     "@types/node": "^26.2.0",
