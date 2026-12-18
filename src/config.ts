@@ -3,10 +3,6 @@ import { homedir } from "node:os"
 import { join } from "node:path"
 import { generateSecretKey, getPublicKey, nip19 } from "@shocknet/clink-sdk"
 
-/** Default production Lightning.Pub node. Override with --nprofile or CLINK_NPROFILE. */
-export const DEFAULT_NPROFILE =
-    "nprofile1qyd8wumn8ghj7um5wfn8y7fwwd5x7cmt9ehx2arhdaexkqpqtdthkra4gxe6t4ts9v5cmcqyr38nythcaf2tx3jtru3therj2euq0q85v2"
-
 export type LastEnroll = {
     noffer: string
     ndebit: string
@@ -65,8 +61,8 @@ export const keyInfo = (secret: Uint8Array) => ({
     hex: getPublicKey(secret),
 })
 
-export const resolveNprofile = (flag?: string): string => {
-    return flag || process.env.CLINK_NPROFILE || DEFAULT_NPROFILE
+export const resolveNprofile = (flag?: string): string | undefined => {
+    return flag?.trim() || process.env.CLINK_NPROFILE?.trim() || undefined
 }
 
 export const saveLastEnroll = (last: LastEnroll): void => {

@@ -17,7 +17,7 @@ Commands:
   decode <string>     decode noffer / ndebit / nmanage / nprofile / nsec / npub
 
 Flags:
-  --nprofile          node nprofile (env CLINK_NPROFILE; default: test Pub)
+  --nprofile          node nprofile for beacon / enroll (env CLINK_NPROFILE)
   --nsec              signing key nsec or hex (env CLINK_NSEC)
   --amount            sats
   --desc              invoice description
@@ -78,6 +78,14 @@ const parseDifficulty = (): number | undefined => {
     return n
 }
 
+const requireNprofile = (): string => {
+    const nprofile = resolveNprofile(values.nprofile)
+    if (!nprofile) {
+        return fail("pass --nprofile or set CLINK_NPROFILE", json)
+    }
+    return nprofile
+}
+
 const run = async (): Promise<void> => {
     if (command === "last") {
         cmdLast(json)
@@ -85,17 +93,16 @@ const run = async (): Promise<void> => {
     }
 
     const { secret, created } = loadOrCreateKey(values.nsec)
-    const nprofile = resolveNprofile(values.nprofile)
 
     switch (command) {
         case "key":
             cmdKey(secret, created, json)
             return
         case "beacon":
-            await cmdBeacon(nprofile, secret, json)
+            await cmdBeacon(requireNprofile(), secret, json)
             return
         case "enroll":
-            await cmdEnroll(nprofile, secret, parseDifficulty(), json)
+            await cmdEnroll(requireNprofile(), secret, parseDifficulty(), json)
             return
         case "invoice":
             await cmdInvoice(secret, positionals[1], parseAmount(), values.desc, json, values.receipt === true)
